@@ -2,7 +2,7 @@
 <html lang="uz">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>MangaRoom</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
@@ -15,87 +15,257 @@
       --accent: #4f8cff;
       --border: rgba(255, 255, 255, 0.08);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding: 14px 14px 96px; }
-
-    .top-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding: 72px 14px 96px;
+    }
+    .top-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
     .logo-box {
-      width: 38px; height: 38px; border-radius: 10px; background: var(--card);
-      display: grid; place-items: center; font-weight: 800; font-size: 18px; border: 1px solid var(--border);
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--card);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 18px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
     }
     .search-box {
-      flex: 1; background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 10px 12px; display: flex; align-items: center; gap: 8px;
+      flex: 1;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
     .search-box input {
-      width: 100%; background: transparent; border: none; outline: none; color: var(--text); font-size: 14px;
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-size: 14px;
     }
     .trophy-btn {
-      width: 38px; height: 38px; border-radius: 12px; background: var(--card);
-      border: 1px solid var(--border); color: var(--text); display: grid; place-items: center; cursor: pointer;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
     }
-
-    .section-head { display: flex; justify-content: space-between; align-items: center; margin: 18px 0 10px; }
-    .section-title { font-size: 17px; font-weight: 700; }
-    .section-link { font-size: 13px; color: var(--muted); cursor: pointer; }
-
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 18px 0 10px;
+    }
+    .section-title {
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .section-link {
+      font-size: 13px;
+      color: var(--muted);
+      cursor: pointer;
+    }
     .continue-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-      padding: 10px; display: flex; align-items: center; gap: 12px; cursor: pointer;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
     }
-    .continue-card img { width: 58px; height: 78px; object-fit: cover; border-radius: 10px; background: var(--card-2); }
-    .continue-info { flex: 1; min-width: 0; }
-    .continue-info h3 { font-size: 14px; margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .continue-info p { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
-    .progress-bar { height: 4px; background: rgba(255,255,255,0.12); border-radius: 99px; overflow: hidden; }
-    .progress-fill { width: 40%; height: 100%; background: var(--accent); }
+    .continue-card img {
+      width: 58px;
+      height: 78px;
+      object-fit: cover;
+      border-radius: 10px;
+      background: var(--card-2);
+      flex-shrink: 0;
+    }
+    .continue-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .continue-info h3 {
+      font-size: 14px;
+      margin-bottom: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .continue-info p {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .progress-bar {
+      height: 4px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      width: 40%;
+      height: 100%;
+      background: var(--accent);
+    }
     .play-btn {
-      width: 34px; height: 34px; border-radius: 50%; background: var(--card-2);
-      display: grid; place-items: center; font-size: 13px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--card-2);
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      flex-shrink: 0;
     }
-
-    .tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
     .tab {
-      padding: 7px 14px; border-radius: 999px; background: var(--card); color: var(--muted);
-      border: 1px solid var(--border); font-size: 13px; cursor: pointer;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      cursor: pointer;
     }
-    .tab.active { background: var(--card-2); color: var(--text); border-color: rgba(255,255,255,0.2); font-weight: 600; }
-
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .manga-card { cursor: pointer; }
+    .tab.active {
+      background: var(--card-2);
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.2);
+      font-weight: 600;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .manga-card {
+      cursor: pointer;
+    }
     .manga-card img {
-      width: 100%; aspect-ratio: 3 / 4.2; object-fit: cover; border-radius: 12px;
-      background: var(--card); border: 1px solid var(--border); margin-bottom: 6px;
+      width: 100%;
+      aspect-ratio: 3 / 4.2;
+      object-fit: cover;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      margin-bottom: 6px;
     }
-    .manga-card h4 { font-size: 12.5px; line-height: 1.3; margin-bottom: 3px; }
-    .manga-card span { font-size: 11.5px; color: var(--muted); }
-
-    .schedule-list { display: flex; flex-direction: column; gap: 8px; }
+    .manga-card h4 {
+      font-size: 12.5px;
+      line-height: 1.3;
+      margin-bottom: 3px;
+    }
+    .manga-card span {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .schedule-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
     .schedule-item {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 12px; display: flex; justify-content: space-between; align-items: center; cursor: pointer;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
     }
-    .schedule-item small { color: var(--muted); display: block; margin-top: 3px; }
-
+    .schedule-item small {
+      color: var(--muted);
+      display: block;
+      margin-top: 3px;
+    }
     .reader {
-      display: none; position: fixed; inset: 0; background: var(--bg); z-index: 50;
-      padding: 16px; overflow-y: auto;
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: 50;
+      padding: 72px 16px 24px;
+      overflow-y: auto;
     }
-    .reader-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .reader-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
     .close-btn {
-      background: var(--card-2); color: var(--text); border: 1px solid var(--border);
-      padding: 8px 14px; border-radius: 10px; cursor: pointer;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
     }
-    .reader-body { background: var(--card); padding: 16px; border-radius: 14px; line-height: 1.7; font-size: 14px; }
-
+    .reader-body {
+      background: var(--card);
+      padding: 16px;
+      border-radius: 14px;
+      line-height: 1.7;
+      font-size: 14px;
+    }
     .bottom-nav {
-      position: fixed; left: 14px; right: 14px; bottom: 12px; height: 58px;
-      background: rgba(24, 30, 41, 0.96); border: 1px solid var(--border);
-      border-radius: 22px; display: flex; justify-content: space-around; align-items: center;
+      position: fixed;
+      left: 14px;
+      right: 14px;
+      bottom: 12px;
+      height: 58px;
+      background: rgba(24, 30, 41, 0.96);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
       backdrop-filter: blur(10px);
     }
-    .nav-item { background: none; border: none; color: var(--muted); font-size: 18px; cursor: pointer; }
-    .nav-item.active { color: var(--text); }
+    .nav-item {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .nav-item.active {
+      color: var(--text);
+    }
   </style>
 </head>
 <body>
@@ -114,7 +284,7 @@
   </div>
 
   <div class="continue-card" onclick="openReader('Demon imperatori qanday qilib xizmatkorga aylandi', '1-bob matni shu yerda ko‘rinadi.')">
-    <img src="https://via.placeholder.com/120x160/1e2636/ffffff?text=M1" alt="Davom ettirish" />
+    <img src="https://placehold.co/120x160/1e2636/ffffff?text=M1" alt="Davom ettirish" />
     <div class="continue-info">
       <h3>Demon imperatori qanday qilib xizmatkorga aylandi</h3>
       <p>1-bob · 935 tadan</p>
@@ -169,9 +339,17 @@
   <script>
     const tg = window.Telegram && window.Telegram.WebApp;
     if (tg) {
+      tg.ready();
       tg.expand();
-      tg.setHeaderColor("#0f131a");
-      tg.setBackgroundColor("#0f131a");
+      if (tg.requestFullscreen) {
+        try { tg.requestFullscreen(); } catch (e) {}
+      }
+      if (tg.setHeaderColor) {
+        try { tg.setHeaderColor("#0f131a"); } catch (e) {}
+      }
+      if (tg.setBackgroundColor) {
+        try { tg.setBackgroundColor("#0f131a"); } catch (e) {}
+      }
     }
 
     let currentPeriod = "Kunlik";
@@ -180,21 +358,21 @@
         title: "Demon imperatori qanday qilib...",
         views: "8.1k",
         period: "Kunlik",
-        img: "https://via.placeholder.com/240x340/2b1724/ffffff?text=1",
+        img: "https://placehold.co/240x340/2b1724/ffffff?text=1",
         text: "1-bob matni."
       },
       {
         title: "Uyda qolganim sayin kuchayib boraman",
         views: "5.1k",
         period: "Haftalik",
-        img: "https://via.placeholder.com/240x340/1b283b/ffffff?text=2",
+        img: "https://placehold.co/240x340/1b283b/ffffff?text=2",
         text: "1-bob matni."
       },
       {
         title: "Baskervil ovchi itining qasosi",
         views: "4.9k",
         period: "Oylik",
-        img: "https://via.placeholder.com/240x340/2b1b1b/ffffff?text=3",
+        img: "https://placehold.co/240x340/2b1b1b/ffffff?text=3",
         text: "1-bob matni."
       }
     ];
@@ -209,6 +387,9 @@
     function resetFilter() {
       currentPeriod = "Kunlik";
       document.getElementById("searchInput").value = "";
+      document.querySelectorAll(".tab").forEach((t, idx) => {
+        t.classList.toggle("active", idx === 0);
+      });
       renderMangas();
     }
 
